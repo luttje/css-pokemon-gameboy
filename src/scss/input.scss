@@ -1,4 +1,5 @@
-$pixel-scale: 2px;
+@use 'variables' as *;
+@use 'mixins' as *;
 
 a.button,
 a.button:hover,

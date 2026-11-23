@@ -1,7 +1,7 @@
 /*
     Styling, specifically for the demo on GitHub
 */
-@import '_variables.scss';
+@use 'variables' as *;
 
 .options {
   display: flex;

@@ -9,7 +9,7 @@ export default defineConfig({
   build: {
     outDir: outDirCss,
     lib: {
-      entry: resolve(__dirname, 'src/lib.ts'),
+      entry: resolve(import.meta.dirname, 'src/lib.ts'),
       name: 'CssPokemonGameboy',
       fileName: 'css-pokemon-gameboy',
     },
@@ -27,7 +27,7 @@ export default defineConfig({
       // We are only interested in the compiled css
       name: 'postbuild-clear-js',
       closeBundle: async () => {
-        const dist = resolve(__dirname, outDirCss)
+        const dist = resolve(import.meta.dirname, outDirCss)
 
         fs.readdirSync(dist).forEach(file => {
           if (file.endsWith('.js') || file.endsWith('.cjs')) {
@@ -39,8 +39,8 @@ export default defineConfig({
     {
       name: 'postbuild-copy-template',
       closeBundle: async () => {
-        const dist = resolve(__dirname, outDir)
-        const template = resolve(__dirname, 'template.html')
+        const dist = resolve(import.meta.dirname, outDir)
+        const template = resolve(import.meta.dirname, 'template.html')
 
         fs.copyFileSync(template, join(dist, 'template.html'))
       }

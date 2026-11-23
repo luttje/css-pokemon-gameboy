@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // Main font (see fonts.scss for Japanese character set fonts)
 $font-content: 'Pokemon GB';
 $font-heading: 'Press Start 2P';
@@ -8,11 +10,12 @@ $contrast: #181010;
 $primary-accent: #48A058;
 $secondary-accent: #F0B088;
 $danger-accent: #B3181C;
-$dimmed: change-color($contrast, $alpha: 0.6);
-$dimmed-light: change-color($neutral, $alpha: 0.6);
+$dimmed: color.change($contrast, $alpha: 0.6);
+$dimmed-light: color.change($neutral, $alpha: 0.6);
 
 $min-width: 320px;
 $size: 2em;
+$pixel-scale: 2px;
 
 $padding: 1em;
 $medium-padding: 2em;

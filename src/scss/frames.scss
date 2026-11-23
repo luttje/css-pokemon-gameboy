@@ -1,3 +1,6 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
 .framed {
   position: relative;
   border-image: url('../images/frame-hd.png') 42 round;
