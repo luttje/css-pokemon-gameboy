@@ -1,5 +1,30 @@
 @use 'variables' as *;
 
+// Like in the game, the bar changes colour when it's low.
+@function health-color($percentage) {
+  @if $percentage < 21 {
+    @return $danger-accent;
+  }
+
+  @else if $percentage < 51 {
+    @return $secondary-accent;
+  }
+
+  @return $primary-accent;
+}
+
+// These can't be combined into one selector list, because browsers drop the
+// entire rule when they don't recognize one of the vendor-prefixed selectors.
+@mixin progress-value($color) {
+  &::-webkit-progress-value {
+    background: $color;
+  }
+
+  &::-moz-progress-bar {
+    background: $color;
+  }
+}
+
 .progress-bar-container {
   display: flex;
   align-items: center;
@@ -35,14 +60,12 @@
     background-clip: padding-box;
   }
 
-  progress::-webkit-progress-bar {
-    background: none;
-  }
+  progress {
+    @include progress-value($primary-accent);
 
-  progress::-webkit-progress-value,
-  progress.primary::-webkit-progress-value,
-  progress.primary::-moz-progress-bar {
-    background: $primary-accent;
+    &::-webkit-progress-bar {
+      background: none;
+    }
   }
 
   @for $i from 1 through 100 {
@@ -51,19 +74,7 @@
         content: '';
         display: inline-block;
         position: absolute;
-
-        @if $i < 21 {
-          background: $danger-accent;
-        }
-
-        @else if $i < 51 {
-          background: $secondary-accent;
-        }
-
-        @else {
-          background: $primary-accent;
-        }
-
+        background: health-color($i);
         width: #{$i + '%'};
         height: 4px;
         top: 0;
@@ -75,35 +86,19 @@
       }
     }
 
-    progress[value="#{$i}"]::-moz-progress-bar {
-      height: 4px;
-
-      @if $i < 21 {
-        background: $danger-accent;
-      }
-
-      @else if $i < 51 {
-        background: $secondary-accent;
-      }
-
-      @else {
-        background: $primary-accent;
-      }
+    progress[value="#{$i}"] {
+      @include progress-value(health-color($i));
     }
+  }
 
-    // TODO: Find way to dynamically change color based on value. On Chrome progress[value="#{$i}"]::-webkit-progress-value does not get applied.
-    progress.p#{$i}::-webkit-progress-value {
-      @if $i < 21 {
-        background: $danger-accent;
-      }
-
-      @else if $i < 51 {
-        background: $secondary-accent;
-      }
-
-      @else {
-        background: $primary-accent;
-      }
+  // Optional: overrides the [value] based color, e.g: for when [max] isn't 100.
+  @for $i from 1 through 100 {
+    progress.p#{$i} {
+      @include progress-value(health-color($i));
     }
+  }
+
+  progress.primary {
+    @include progress-value($primary-accent);
   }
 }
